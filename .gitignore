@@ -1,0 +1,29 @@
+# Credenciales — NUNCA versionar
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Datos locales / reportes generados
+data/
+reports/*.csv
+reports/*.xlsx
+reports/*.json
+!reports/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Renders intermedios de SVG
+branding/instagram/highlights-covers/*.png
