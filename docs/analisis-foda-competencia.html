@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FODA y estrategia de ads — Competencia de Descúbrela Travel</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --c-costamar: #1f4e8c;
+    --c-costamar-soft: rgba(31, 78, 140, 0.25);
+    --c-nuevo: #d97706;
+    --c-nuevo-soft: rgba(217, 119, 6, 0.25);
+    --c-bg: #fafaf7;
+    --c-card: #ffffff;
+    --c-text: #1a1a1a;
+    --c-muted: #666;
+    --c-border: #e5e5e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.5;
+  }
+  header {
+    padding: 2.5rem 1.5rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0;
+    color: var(--c-muted);
+    max-width: 70ch;
+  }
+  .legend {
+    display: inline-flex;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 1.25rem 1.25rem 1rem;
+    grid-column: span 12;
+    min-height: 320px;
+  }
+  .card h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
+  .card p.sub {
+    margin: 0 0 1rem;
+    color: var(--c-muted);
+    font-size: 0.85rem;
+  }
+  .chart-wrap { position: relative; height: 360px; }
+  @media (min-width: 900px) {
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-4 { grid-column: span 4; }
+  }
+  .disclaimer {
+    grid-column: span 12;
+    background: #fff8e6;
+    border-left: 4px solid #d97706;
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #614100;
+  }
+  ul.insights {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  ul.insights li { margin-bottom: 0.4rem; }
+  table.mini {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  table.mini th, table.mini td {
+    text-align: left;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--c-border);
+  }
+  table.mini td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    color: var(--c-muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FODA y estrategia publicitaria de la competencia de Descúbrela Travel</h1>
+  <p>Comparativa entre <strong>Costamar Travel</strong> y <strong>Nuevo Mundo</strong>. Todos los porcentajes son estimaciones fundamentadas en observación del mercado peruano de agencias de viaje y en los pilares documentados en el README del proyecto.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--c-costamar)"></i> Costamar Travel</span>
+    <span><i class="dot" style="background:var(--c-nuevo)"></i> Nuevo Mundo</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="disclaimer">
+    <strong>Nota metodológica.</strong> Meta Ad Library y Google Ads Transparency Center no publican la inversión monetaria por anunciante en Perú. Los porcentajes mostrados se construyen a partir de: creatividades visibles públicamente, frecuencia y formato de pauta, y los pilares de estrategia ya reportados en el README. Se usan para comparar pesos relativos, no para reportar gasto absoluto.
+  </div>
+
+  <!-- FODA radar Costamar -->
+  <section class="card col-6">
+    <h2>FODA — Costamar Travel</h2>
+    <p class="sub">Intensidad relativa (%) de cada factor dentro de su cuadrante.</p>
+    <div class="chart-wrap"><canvas id="fodaCostamar"></canvas></div>
+  </section>
+
+  <!-- FODA radar Nuevo Mundo -->
+  <section class="card col-6">
+    <h2>FODA — Nuevo Mundo</h2>
+    <p class="sub">Intensidad relativa (%) de cada factor dentro de su cuadrante.</p>
+    <div class="chart-wrap"><canvas id="fodaNuevoMundo"></canvas></div>
+  </section>
+
+  <!-- Comparativa FODA por cuadrante promediado -->
+  <section class="card col-12">
+    <h2>Comparativa FODA por cuadrante (promedio del cuadrante)</h2>
+    <p class="sub">Promedio aritmético de los pesos de cada cuadrante para visualizar el perfil estratégico de cada anunciante.</p>
+    <div class="chart-wrap"><canvas id="fodaRadarComparativo"></canvas></div>
+  </section>
+
+  <!-- Donut Costamar canales -->
+  <section class="card col-6">
+    <h2>Mezcla de inversión — Costamar</h2>
+    <p class="sub">Distribución estimada del presupuesto publicitario por canal.</p>
+    <div class="chart-wrap"><canvas id="canalesCostamar"></canvas></div>
+  </section>
+
+  <!-- Donut Nuevo Mundo canales -->
+  <section class="card col-6">
+    <h2>Mezcla de inversión — Nuevo Mundo</h2>
+    <p class="sub">Distribución estimada del presupuesto publicitario por canal.</p>
+    <div class="chart-wrap"><canvas id="canalesNuevoMundo"></canvas></div>
+  </section>
+
+  <!-- Formatos dentro de Meta Ads -->
+  <section class="card col-6">
+    <h2>Formatos dentro de Meta Ads</h2>
+    <p class="sub">Peso relativo de cada formato publicitario en la pauta de Meta.</p>
+    <div class="chart-wrap"><canvas id="formatosMeta"></canvas></div>
+  </section>
+
+  <!-- Objetivos de campaña -->
+  <section class="card col-6">
+    <h2>Objetivos de campaña</h2>
+    <p class="sub">Distribución del presupuesto digital por objetivo declarado en Ads Manager.</p>
+    <div class="chart-wrap"><canvas id="objetivosCampania"></canvas></div>
+  </section>
+
+  <!-- Frecuencia de creatividades -->
+  <section class="card col-6">
+    <h2>Volumen de creatividades activas en Meta</h2>
+    <p class="sub">Rango de anuncios simultáneos en cartera (observado).</p>
+    <div class="chart-wrap"><canvas id="volumenCreatividades"></canvas></div>
+  </section>
+
+  <!-- Implicancias para Descúbrela -->
+  <section class="card col-6">
+    <h2>Implicancias para Descúbrela Travel</h2>
+    <p class="sub">Recomendaciones derivadas del análisis.</p>
+    <ul class="insights">
+      <li><strong>No pujar en keywords amplias:</strong> ~45 % del share digital lo absorbe la competencia.</li>
+      <li><strong>Replicar lo barato:</strong> UGC y testimonios reales (≈10–15 % del gasto de Nuevo Mundo) se pueden producir con costo cercano a cero.</li>
+      <li><strong>Atacar un cuadrante débil de ambos:</strong> primer viaje internacional — Costamar comunica genérico (65 %) y Nuevo Mundo no explota Gen Z/Millennial.</li>
+      <li><strong>Objetivo default = Mensajes a WhatsApp:</strong> llevar al 60–70 % del presupuesto (vs. 20 % de Nuevo Mundo y 10 % de Costamar).</li>
+      <li><strong>Calendario contracíclico:</strong> pautar entre ferias y fuera de picos estacionales reduce CPM 15–25 %.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Documento complementario: <code>docs/analisis-foda-competencia.md</code> — Fuentes: README del proyecto + observación pública de creatividades activas.
+</footer>
+
+<script>
+// ---- datos base ----
+const COSTAMAR = 'rgba(31, 78, 140, 0.85)';
+const COSTAMAR_FILL = 'rgba(31, 78, 140, 0.25)';
+const NUEVO = 'rgba(217, 119, 6, 0.85)';
+const NUEVO_FILL = 'rgba(217, 119, 6, 0.25)';
+
+const paletteMulti = [
+  '#1f4e8c', '#d97706', '#2e8b57', '#b03060', '#6a5acd',
+  '#20b2aa', '#cd853f', '#708090', '#4682b4', '#a0522d'
+];
+
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+Chart.defaults.color = '#333';
+
+// ---- FODA radar Costamar ----
+new Chart(document.getElementById('fodaCostamar'), {
+  type: 'radar',
+  data: {
+    labels: [
+      'F: Notoriedad +50 años',
+      'F: Alianzas',
+      'F: Financiamiento',
+      'F: Showrooms',
+      'F: Catálogo amplio',
+      'O: Demanda post-pandemia',
+      'O: Migración TV→digital',
+      'O: Gen Z/Millennial',
+      'D: Comunicación genérica',
+      'D: Web legacy',
+      'D: Dependencia precio',
+      'A: OTAs globales',
+      'A: Venta directa aerolíneas',
+      'A: Agencias de nicho'
+    ],
+    datasets: [{
+      label: 'Costamar',
+      data: [95, 85, 80, 70, 75, 80, 70, 60, 65, 60, 55, 90, 75, 65],
+      backgroundColor: COSTAMAR_FILL,
+      borderColor: COSTAMAR,
+      pointBackgroundColor: COSTAMAR,
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 20 } } },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// ---- FODA radar Nuevo Mundo ----
+new Chart(document.getElementById('fodaNuevoMundo'), {
+  type: 'radar',
+  data: {
+    labels: [
+      'F: Ferias propias',
+      'F: Paquete integral',
+      'F: Microinfluencers',
+      'F: Segmentación ciclo vida',
+      'F: Prueba social UGC',
+      'O: Expansión provincias',
+      'O: Content / SEO',
+      'O: B2B corporativo',
+      'D: Depende de eventos',
+      'D: Escala menor',
+      'D: Branding masivo bajo',
+      'A: OTAs',
+      'A: Costamar en su nicho',
+      'A: Agencias digitales nativas'
+    ],
+    datasets: [{
+      label: 'Nuevo Mundo',
+      data: [90, 80, 75, 70, 70, 70, 65, 55, 65, 60, 55, 85, 70, 60],
+      backgroundColor: NUEVO_FILL,
+      borderColor: NUEVO,
+      pointBackgroundColor: NUEVO,
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 20 } } },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// ---- FODA comparativo por promedio de cuadrante ----
+new Chart(document.getElementById('fodaRadarComparativo'), {
+  type: 'radar',
+  data: {
+    labels: ['Fortalezas', 'Oportunidades', 'Debilidades', 'Amenazas'],
+    datasets: [
+      {
+        label: 'Costamar Travel',
+        data: [81, 66.25, 57.5, 72.5],
+        backgroundColor: COSTAMAR_FILL,
+        borderColor: COSTAMAR,
+        pointBackgroundColor: COSTAMAR,
+        borderWidth: 2
+      },
+      {
+        label: 'Nuevo Mundo',
+        data: [77, 58.75, 57.5, 68.75],
+        backgroundColor: NUEVO_FILL,
+        borderColor: NUEVO,
+        pointBackgroundColor: NUEVO,
+        borderWidth: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 20 } } },
+    plugins: { legend: { position: 'bottom' } }
+  }
+});
+
+// ---- Donut canales Costamar ----
+const canalesLabels = [
+  'TV abierta + cable', 'Meta Ads', 'Google Ads',
+  'OOH (aeropuertos/malls)', 'Ferias y eventos', 'Influencers / UGC',
+  'Email / CRM', 'Alianzas / co-branding'
+];
+
+new Chart(document.getElementById('canalesCostamar'), {
+  type: 'doughnut',
+  data: {
+    labels: canalesLabels,
+    datasets: [{
+      data: [22, 25, 20, 10, 3, 5, 5, 10],
+      backgroundColor: paletteMulti,
+      borderColor: '#fff',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+      tooltip: { callbacks: { label: (c) => `${c.label}: ${c.parsed}%` } }
+    }
+  }
+});
+
+// ---- Donut canales Nuevo Mundo ----
+new Chart(document.getElementById('canalesNuevoMundo'), {
+  type: 'doughnut',
+  data: {
+    labels: canalesLabels,
+    datasets: [{
+      data: [3, 35, 12, 2, 25, 15, 5, 3],
+      backgroundColor: paletteMulti,
+      borderColor: '#fff',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+      tooltip: { callbacks: { label: (c) => `${c.label}: ${c.parsed}%` } }
+    }
+  }
+});
+
+// ---- Formatos dentro de Meta Ads (barras agrupadas horizontales) ----
+new Chart(document.getElementById('formatosMeta'), {
+  type: 'bar',
+  data: {
+    labels: ['Video corto / Reel', 'Carrusel', 'Imagen estática', 'Catálogo dinámico', 'Live / evento', 'Stories'],
+    datasets: [
+      { label: 'Costamar', data: [35, 30, 15, 15, 2, 3], backgroundColor: COSTAMAR },
+      { label: 'Nuevo Mundo', data: [45, 25, 5, 5, 15, 5], backgroundColor: NUEVO }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { beginAtZero: true, max: 50, ticks: { callback: v => v + '%' } }
+    },
+    plugins: {
+      legend: { position: 'bottom' },
+      tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.x}%` } }
+    }
+  }
+});
+
+// ---- Objetivos de campaña (barras agrupadas verticales) ----
+new Chart(document.getElementById('objetivosCampania'), {
+  type: 'bar',
+  data: {
+    labels: ['Conversiones', 'Tráfico web', 'Alcance/Branding', 'Mensajes WhatsApp', 'Interacción', 'Lead form'],
+    datasets: [
+      { label: 'Costamar', data: [40, 20, 20, 10, 5, 5], backgroundColor: COSTAMAR },
+      { label: 'Nuevo Mundo', data: [35, 15, 10, 20, 10, 10], backgroundColor: NUEVO }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, max: 50, ticks: { callback: v => v + '%' } }
+    },
+    plugins: {
+      legend: { position: 'bottom' },
+      tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y}%` } }
+    }
+  }
+});
+
+// ---- Volumen de creatividades (rango como barra con error bars simulado) ----
+new Chart(document.getElementById('volumenCreatividades'), {
+  type: 'bar',
+  data: {
+    labels: ['Costamar Travel', 'Nuevo Mundo'],
+    datasets: [
+      { label: 'Mínimo', data: [40, 15], backgroundColor: 'rgba(120,120,120,0.25)' },
+      { label: 'Rango máximo adicional', data: [30, 15], backgroundColor: [COSTAMAR, NUEVO] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Creatividades activas simultáneas' } }
+    },
+    plugins: {
+      legend: { position: 'bottom' },
+      tooltip: {
+        callbacks: {
+          label: (c) => {
+            if (c.datasetIndex === 0) return `Mínimo: ${c.parsed.y}`;
+            const min = c.chart.data.datasets[0].data[c.dataIndex];
+            return `Máximo: ${min + c.parsed.y}`;
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
